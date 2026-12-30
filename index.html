@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小状 · 一只只有六种心情的黑猫</title>
+  <meta name="description" content="小状是一只只有六种心情的像素黑猫。摸摸、喂小鱼干、戳一下、等一等，看一台小小的有限状态机如何让它换心情。">
+  <meta name="theme-color" content="#120e1e">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+
+    <!-- ==================== 页头 ==================== -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-cat pixel-art" data-icon="minicat" aria-hidden="true"></div>
+        <div>
+          <h1 class="brand-title">小状</h1>
+          <p class="brand-sub">一只只有六种心情的黑猫</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 主区域：左边房间，右边图鉴 ==================== -->
+    <main class="layout">
+
+      <!-- ---------- 左栏：像素房间 + 对话框 + 互动按钮 ---------- -->
+      <section class="left-col" aria-label="小状的房间">
+
+        <!-- 像素房间 -->
+        <div class="scene" id="scene" data-mood="daze">
+          <!-- 墙、地板、踢脚线 -->
+          <div class="wall" aria-hidden="true">
+            <span class="wall-star ws1"></span>
+            <span class="wall-star ws2"></span>
+            <span class="wall-star ws3"></span>
+            <span class="wall-star ws4"></span>
+            <span class="wall-star ws5"></span>
+            <span class="wall-star ws6"></span>
+          </div>
+          <div class="floor" aria-hidden="true"></div>
+          <div class="baseboard" aria-hidden="true"></div>
+
+          <!-- 窗户：夜空、月亮、星星、远处屋顶 -->
+          <div class="window" aria-hidden="true">
+            <div class="window-sky">
+              <span class="sky-star ss1"></span>
+              <span class="sky-star ss2"></span>
+              <span class="sky-star ss3"></span>
+              <span class="sky-star ss4"></span>
+              <span class="sky-star ss5"></span>
+              <span class="sky-star ss6"></span>
+              <div class="window-moon pixel-art" data-icon="moon"></div>
+              <div class="skyline"></div>
+            </div>
+          </div>
+          <div class="window-sill" aria-hidden="true"></div>
+
+          <!-- 灯光 -->
+          <div class="lamp-glow" aria-hidden="true"></div>
+          <div class="floor-glow" aria-hidden="true"></div>
+
+          <!-- 挂灯（点它也能开关灯） -->
+          <button class="lamp" id="lampVisual" type="button" aria-label="开关房间的灯" title="点一下：关灯 / 开灯">
+            <span class="lamp-cord" aria-hidden="true"></span>
+            <span class="lamp-shade" aria-hidden="true">
+              <span class="shade-row sr1"></span>
+              <span class="shade-row sr2"></span>
+              <span class="shade-row sr3"></span>
+              <span class="shade-row sr4"></span>
+            </span>
+            <span class="lamp-bulb" aria-hidden="true"></span>
+          </button>
+
+          <!-- 地板上的小道具 -->
+          <div class="prop prop-bowl pixel-art" data-prop="bowl" aria-hidden="true"></div>
+          <div class="prop prop-plant pixel-art" data-prop="plant" aria-hidden="true"></div>
+          <div class="prop prop-cushion pixel-art" data-prop="cushion" aria-hidden="true"></div>
+
+          <!-- 小状和它身边的小特效（直接点小状 = 摸摸） -->
+          <div class="cat-area" id="catArea" title="摸摸小状">
+            <div class="cat-bounce" id="catBounce">
+              <div class="cat-pop" id="catPop">
+                <div class="cat-art pixel-art" id="catArt" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="fx-layer" id="fxLayer" aria-hidden="true">
+              <!-- 发呆：省略号 -->
+              <span class="fx fx-daze" data-icon="dots"></span>
+              <!-- 开心：飘起来的小爱心 -->
+              <span class="fx fx-heart fh1" data-icon="heart"></span>
+              <span class="fx fx-heart fh2" data-icon="heart"></span>
+              <span class="fx fx-heart fh3" data-icon="heart"></span>
+              <!-- 犯困：Z z z -->
+              <span class="fx fx-zzz fz1" data-icon="zzz"></span>
+              <span class="fx fx-zzz fz2" data-icon="zzz"></span>
+              <span class="fx fx-zzz fz3" data-icon="zzz"></span>
+              <!-- 生气：井字青筋和小蒸汽 -->
+              <span class="fx fx-anger" data-icon="anger"></span>
+              <span class="fx fx-steam fs1"></span>
+              <span class="fx fx-steam fs2"></span>
+              <!-- 好奇：小问号 -->
+              <span class="fx fx-question" data-icon="question"></span>
+              <!-- 悟了：一闪一闪的小星星 -->
+              <span class="fx fx-star fsta1" data-icon="star"></span>
+              <span class="fx fx-star fsta2" data-icon="star"></span>
+              <span class="fx fx-star fsta3" data-icon="star"></span>
+              <span class="fx fx-star fsta4" data-icon="star"></span>
+              <span class="fx fx-star fsta5" data-icon="star"></span>
+            </div>
+          </div>
+
+          <!-- 场景右上角的灯开关 -->
+          <button class="lamp-btn" id="lampBtn" type="button" aria-label="关灯">
+            <span class="lamp-btn-state when-on">
+              <span class="pixel-art lamp-btn-icon" data-icon="moon" aria-hidden="true"></span>
+              <span>关灯</span>
+            </span>
+            <span class="lamp-btn-state when-off">
+              <span class="pixel-art lamp-btn-icon" data-icon="sun" aria-hidden="true"></span>
+              <span>开灯</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- 对话框 -->
+        <div class="dialogue" id="dialogue">
+          <div class="nameplate">
+            <span class="nameplate-cat pixel-art" data-icon="minicat" aria-hidden="true"></span>
+            <span>小状</span>
+          </div>
+          <p class="speech" id="speech" aria-live="polite">……（它正坐在垫子上，盯着半空发呆。）</p>
+          <span class="speech-arrow" aria-hidden="true">▼</span>
+        </div>
+
+        <!-- 互动按钮 -->
+        <div class="actions" role="group" aria-label="和小状互动">
+          <button class="action-btn" type="button" data-action="pet" title="摸摸它，顺顺毛">
+            <span class="pixel-art action-icon" data-icon="paw" aria-hidden="true"></span>
+            <span class="action-label">摸摸</span>
+          </button>
+          <button class="action-btn" type="button" data-action="feed" title="喂一条小鱼干">
+            <span class="pixel-art action-icon" data-icon="fish" aria-hidden="true"></span>
+            <span class="action-label">小鱼干</span>
+          </button>
+          <button class="action-btn" type="button" data-action="poke" title="戳它一下">
+            <span class="pixel-art action-icon" data-icon="pointer" aria-hidden="true"></span>
+            <span class="action-label">戳一下</span>
+          </button>
+          <button class="action-btn" type="button" data-action="wait" title="什么都不做，等一等">
+            <span class="pixel-art action-icon" data-icon="hourglass" aria-hidden="true"></span>
+            <span class="action-label">等一等</span>
+          </button>
+        </div>
+
+        <p class="auto-note">它自己待久了也会换心情——时间也是一种输入。</p>
+      </section>   
+      <aside class="side-col" aria-label="小状的心情图鉴">
+        <div class="panel brain-panel" id="brainPanel" data-mood="daze">
+
+          <div class="panel-head">
+            <h2>现在的心情</h2>
+          </div>
+
+          <!-- 现在的心情 -->
+          <div class="now-card">
+            <div class="now-icon-wrap">
+              <span class="pixel-art now-icon" id="nowIcon" aria-hidden="true"></span>
+            </div>
+            <div class="now-info">
+              <span class="eyebrow">现在的心情</span>
+              <div class="now-name-row">
+                <strong class="now-name" id="nowName">发呆</strong>
+                <span class="mood-code" id="nowCode">DAZE</span>
+              </div>
+              <p class="now-desc" id="nowDesc">脑子里空空的，只有此刻。</p>
+            </div>
+          </div>
+
+          <!-- 收集进度 -->
+          <div class="collection-head">
+            <span>心情图鉴</span>
+            <span class="count" id="count">1 / 6</span>
+          </div>
+          <div class="progress" id="progress" aria-hidden="true"></div>
+
+          <!-- 心情卡片（由 JavaScript 生成） -->
+          <ul class="mood-cards" id="moodCards"></ul>
+
+          <!-- 小提示 -->
+          <div class="hint-box">
+            <span class="pixel-art hint-icon" data-icon="bulb" aria-hidden="true"></span>
+            <div class="hint-body"> 
+              <p class="hint-text" id="hintText">同一个动作，在它不同心情下会有不同的结果。它自己待久了，也会换心情。</p>
+            </div>
+          </div>
+
+          <button class="reset-btn" id="resetBtn" type="button">
+            <span class="reset-mark" aria-hidden="true">↺</span>
+            重新认识它
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ==================== 说明：小状的秘密 ==================== -->
+    <section class="about panel" aria-labelledby="aboutTitle">
+      <div class="about-top">
+        <div class="about-copy">
+          <span class="eyebrow eyebrow-amber">STATE MACHINE · 有限状态机</span>
+          <h2 id="aboutTitle">小状的秘密</h2>
+          <p>小状记不住昨天。它只有 6 种心情，下一步会怎样，只看两件事：<strong>它现在的心情</strong>，和<strong>你的动作</strong>。</p>
+          <p>它没有藏在别处的记忆——<strong>当前的状态，就是它全部的“过去”</strong>。同一个“摸摸”，对发呆的它是安慰，对犯困的它是打扰；时间、灯光，也都是输入。于是短短几条规则，就凑出了一只像是有脾气的小猫。</p>
+        </div>
+        <div class="rule-box" aria-label="状态机规则">
+          <p class="rule-title">它的全部“性格”，可以写成一行：</p>
+          <div class="formula">
+            <span class="formula-chip">现在的心情</span>
+            <span class="formula-op">+</span>
+            <span class="formula-chip">输入</span>
+            <span class="formula-op">→</span>
+            <span class="formula-chip formula-chip-hot">下一个心情</span>
+          </div>
+          <p class="rule-note">这不是什么复杂的程序，只是一张“状态转移表”。点开下面的脑回路，就能看到小状全部的规则。</p>
+        </div>
+      </div>
+
+      <details class="brain-details">
+        <summary>
+          <span class="summary-mark" aria-hidden="true">▸</span>
+          偷看小状的脑回路（状态转移表）
+        </summary>
+        <div class="table-scroll" id="transitionTable"></div>
+        <p class="table-note">另外还有一个隐藏输入——<strong>关灯</strong>：房间暗着的时候，只要小状进入“好奇”，就会直接变成隐藏的“悟了”。</p>
+      </details>
+
+      <p class="about-foot">房间、黑猫、图标和特效，都是用一个个像素方块拼出来的。整个网页只用 HTML、CSS 和原生 JavaScript 写成，没有框架，也不用联网。</p>
+    </section>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="footer">
+      <p class="footer-line">
+        <span class="pixel-art footer-heart" data-icon="heart" aria-hidden="true"></span>
+        它只有有限的心情，却认真过着每一个此刻。
+      </p>
+      <p class="footer-small">
+        <span class="footer-credit"><span class="footer-label">技术</span> HTML · CSS · 原生 JavaScript（无第三方库）</span>
+        <span class="footer-credit"><span class="footer-label">字体</span> <a href="assets/FONT-LICENSE.txt" target="_blank" rel="noopener" title="查看字体许可证（SIL OFL 1.1）">缝合像素字体 Fusion Pixel Font</a>（SIL OFL 1.1）</span>
+        <span class="footer-credit"><span class="footer-label">像素画与图标</span> 本页手绘</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- 解锁新心情时的小提示（由 JavaScript 控制） -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">小状需要 JavaScript 才能醒来，请把浏览器的 JavaScript 打开。</p>
+  </noscript>
+
+  <script src="sprites.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
